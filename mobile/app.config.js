@@ -36,6 +36,8 @@ module.exports = {
       googleServicesFile: './google-services.json'
     },
     plugins: [
+      // Ensure the Google Services files are created from EAS secrets before other plugins run
+      './plugins/buildWithGoogleServices.js',
       [
         'expo-notifications',
         {
